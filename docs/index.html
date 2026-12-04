@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlarmSupport firmware</title>
+<style>
+body{margin:0;background:#f6f7f9;color:#1f2933;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){body{background:#0f172a;color:#e2e8f0}}
+main{max-width:640px;margin:0 auto;padding:28px 16px}
+h1{font-size:1.5rem;margin:0 0 6px}
+.v{font-size:1.1rem;margin:14px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>AlarmSupport firmware</h1>
+<p>Firmware updates for a home support controller (ESP32-S2). The controller installs
+them itself from its ABOUT page: CHECK FOR UPDATE, then INSTALL FROM GITHUB.</p>
+<p class="v">Current version: <b id="v">…</b></p>
+<p id="n"></p>
+<script>
+fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+  document.getElementById('v').textContent=j.version;
+  document.getElementById('n').textContent=j.notes||'';
+}).catch(()=>{document.getElementById('v').textContent='-';});
+</script>
+</main>
+</body>
+</html>
