@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "bin": "firmware/alarmsupport.bin",
-  "notes": "Home Assistant link (read-only)"
+  "notes": "mDNS link on ABOUT works"
 }
